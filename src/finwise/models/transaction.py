@@ -77,7 +77,7 @@ class Transaction(BaseModel):
     amount: Amount
     date: datetime
     description: Optional[str] = None
-    category_id: Optional[str] = Field(None, alias="categoryId")
+    category_id: Optional[str] = Field(None, alias="transactionCategoryId")
     type: Optional[str] = None
     created_at: datetime = Field(..., alias="createdAt")
     updated_at: datetime = Field(..., alias="updatedAt")
