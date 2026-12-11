@@ -8,8 +8,8 @@ from finwise import FinWise
 client = FinWise(
     api_key="your-api-key",
     base_url="https://api.finwiseapp.io",  # Default
-    timeout=30.0,    # Request timeout in seconds
-    max_retries=3,   # Automatic retries for transient errors
+    timeout=30.0,  # Request timeout in seconds
+    max_retries=3,  # Automatic retries for transient errors
 )
 ```
 
