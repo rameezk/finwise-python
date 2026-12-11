@@ -126,7 +126,7 @@ class TestApiErrorFormat:
             }
         }
 
-        mock_api.get("/account-balances/aggregated").mock(
+        mock_api.get("/account-balances/aggregated3").mock(
             return_value=Response(400, json=api_error_response)
         )
 

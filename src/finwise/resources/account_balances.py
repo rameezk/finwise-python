@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import builtins
+import json
 from datetime import date, datetime
 from decimal import Decimal
 
@@ -143,8 +144,10 @@ class AccountBalancesResource(BaseResource):
         """
         Get aggregated balance history for a specific currency.
 
-        Returns a time series of balance snapshots, useful for
-        tracking net worth over time.
+        Returns a time series of net worth snapshots that matches the
+        net worth chart in the FinWise app: the latest balance of each
+        account per day, leaving out accounts excluded from net worth,
+        converted into the requested currency.
 
         Args:
             currency: Currency code to aggregate (e.g., "USD", "ZAR").
@@ -158,14 +161,30 @@ class AccountBalancesResource(BaseResource):
             >>> for snapshot in snapshots:
             ...     print(f"{snapshot.date}: {snapshot.amount.format()}")
         """
-        params: dict[str, str] = {"currencyCode": currency}
+        params: dict[str, str] = {
+            "currencyCode": currency,
+            "splitByTransactionType": "false",
+            "filters": json.dumps(
+                {
+                    "excludeExcluded": True,
+                    "forAccounts": True,
+                    "latestBy": ["day", "accountId"],
+                }
+            ),
+        }
 
-        response = self._transport.get(f"{self._path}/aggregated", params=params)
+        response = self._transport.get(f"{self._path}/aggregated3", params=params)
 
-        if isinstance(response, list):
-            return [AggregatedBalance.model_validate(item) for item in response]
+        if not isinstance(response, list):
+            return []
 
-        return []
+        return [
+            AggregatedBalance(
+                date=item["date"],
+                amount=Amount(amount=item["amount"], currency_code=currency),
+            )
+            for item in response
+        ]
 
     def archive(self, balance_id: str) -> AccountBalance:
         """
