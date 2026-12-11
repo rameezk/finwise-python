@@ -37,7 +37,7 @@ for balance in balances:
 
 ## Get Aggregated Balance History
 
-Get balance history over time for a specific currency:
+Get net worth over time in a specific currency. The series matches the net worth chart in the FinWise app: it takes the latest balance of each account per day and leaves out accounts excluded from net worth:
 
 ```python
 snapshots = client.account_balances.aggregated(currency="ZAR")
